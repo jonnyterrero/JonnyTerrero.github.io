@@ -3,6 +3,7 @@ import type { Project } from "@/lib/projects";
 import { bmeVisualizations } from "./bme-visualizations";
 import { ecmGrapheneOxide } from "./ecm-graphene-oxide";
 import { gastroguard } from "./gastroguard";
+import { introToMechDesign } from "./intro-to-mech-design";
 import { kneeBrace } from "./knee-brace";
 import { mindmap } from "./mindmap";
 import { pclScaffolds } from "./pcl-scaffolds";
@@ -21,6 +22,7 @@ export const allProjects: Project[] = [
   skintrack,
   glucoloop,
   roboticArm,
+  introToMechDesign,
   kneeBrace,
   rdcJarOpener,
   physiologyModels,
