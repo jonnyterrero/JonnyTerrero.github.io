@@ -106,6 +106,25 @@ function BlockView({ block }: { block: Block }) {
           ) : null}
         </figure>
       );
+    case "video":
+      return (
+        <figure className={cn("space-y-2", block.maxWidthClass ?? "max-w-xl")}>
+          <video
+            src={block.src}
+            poster={block.poster}
+            controls
+            preload="metadata"
+            playsInline
+            aria-label={block.alt}
+            className="w-full rounded-lg border border-border bg-black"
+          >
+            {block.alt}
+          </video>
+          {block.caption ? (
+            <figcaption className="text-xs text-muted-foreground">{block.caption}</figcaption>
+          ) : null}
+        </figure>
+      );
   }
 }
 
