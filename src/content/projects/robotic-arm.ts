@@ -17,6 +17,9 @@ export const roboticArm: Project = {
   liveUrl: null,
   repoUrl: REPO,
   extraLinks: [
+    { label: "4-DOF IK interactive simulator", href: "https://jonnyterrero.github.io/Intro-to-Mech-Design/robotic-arm-ik.html" },
+    { label: "Ball-sort FSM interactive simulator", href: "https://jonnyterrero.github.io/Intro-to-Mech-Design/ball-sort-fsm.html" },
+    { label: "Intro to Mech Design course workbench", href: "https://jonnyterrero.github.io/Intro-to-Mech-Design/" },
     { label: "Handover FSM firmware", href: `${REPO}/tree/main/final-project/final_project_v1/robotic_arm_fsm` },
     { label: "Colour-sort firmware", href: `${REPO}/tree/main/final_project_final_code` },
     { label: "IK pick-and-place firmware (v4)", href: `${REPO}/tree/main/robotic-arm/Robotic%20arm%20collection/v4_ik_pick_and_place` },
@@ -104,6 +107,18 @@ export const roboticArm: Project = {
   any non-holding state ── distance < 8 cm ──▶ STOP_HAND
   STOP_HAND ── path clear (> 15 cm) ──▶ IDLE`,
       },
+      {
+        type: "image",
+        src: "/images/robotic-arm/final_project_fsm_architecture.png",
+        alt: "FSM architecture diagram for the ball-sort final project: 13 states S0–S12 covering scan, classify, pick, carry, drop, and reset, with transitions annotated by their triggering condition",
+        caption: "Final-project ball-sort FSM — 13 states (S0–S12) covering the full cycle, with transition conditions annotated. The 4-step in-place swap-repair handling for failed grips is explicit in the graph.",
+      },
+      {
+        type: "image",
+        src: "/images/robotic-arm/arm_handoff_fullstack_architecture.png",
+        alt: "Five-layer full-stack architecture for the handoff system: Arduino firmware at 115200 baud, a Python serial bridge, a FastAPI backend with SQLite/PostgreSQL, and a React/Next.js dashboard",
+        caption: "Handoff system, full-stack extension: Arduino firmware → Python serial bridge → FastAPI (+ SQLite/Postgres) → React/Next.js dashboard. Course-scope extension of the arm firmware.",
+      },
     ],
     decisions: [
       {
@@ -139,6 +154,18 @@ export const roboticArm: Project = {
         alternative: "Replay joint angles taught for each location.",
         tradeoff:
           "IK makes targets relocatable without re-teaching. Taught poses are simpler and need no link-length calibration — so the final sort build used calibrated poses stored in EEPROM, and IK lives in the v4 pick-and-place firmware.",
+      },
+      {
+        type: "image",
+        src: "/images/robotic-arm/robotic_arm_ik_geometry_workspace.png",
+        alt: "Planar 2-link IK geometry and reachable workspace annulus for the arm: link lengths L1 = 100 mm and L_eff = 80 mm, base height z0 = 50 mm, and the reachable radial distance band D in [22, 171] mm",
+        caption: "2-link IK geometry (law of cosines) and the reachable workspace annulus. Link lengths L₁ = 100 mm, L_eff = 80 mm, base height z₀ = 50 mm; reachable D ∈ [22, 171] mm — targets outside the annulus are rejected before any servo moves.",
+      },
+      {
+        type: "image",
+        src: "/images/robotic-arm/final_project_color_sensor_pipeline.png",
+        alt: "3D RGB classifier pipeline: photoresistor reads under red / green / blue LED illumination become a 3-component vector, and classification uses minimum squared Euclidean distance (d² = ΔR² + ΔG² + ΔB²) to session-calibrated reference colours",
+        caption: "3D RGB classifier pipeline. Nearest-reference match uses squared Euclidean distance in RGB space; reference colours are calibrated per session.",
       },
       {
         type: "decision",
@@ -178,6 +205,18 @@ export const roboticArm: Project = {
         alt: "Breadboards close-up: the colour-sensor circuit (photoresistor under a tri-colour LED with resistors), a 74HC595 shift register wired to three indicator LEDs, and the ribbon-cable harness running to the arm",
         caption: "Sensor and indicator circuitry on two breadboards — photoresistor under the tri-colour LED does classification by minimum distance to session references; the 74HC595 drives the colour-letter display.",
       },
+      {
+        type: "image",
+        src: "/images/robotic-arm/final_project_servo_trajectories.png",
+        alt: "Servo trajectory curves for the final-project sort cycle: base rotation, shoulder, elbow, and wrist angles plotted as a function of cycle step across the 13-state FSM",
+        caption: "Servo trajectories across the 13-step sort cycle (base / shoulder / elbow / wrist). Each pose is calibrated per station and persisted to EEPROM so the arm doesn't re-teach between runs.",
+      },
+      {
+        type: "image",
+        src: "/images/robotic-arm/robotic_arm_fsm_pick_and_place_timeline.png",
+        alt: "Pick-and-place FSM timeline for the 4-DOF arm: sequence of SCAN, APPROACH, GRAB, LIFT, MOVE_TO_DROP, RELEASE, RETURN_HOME states plotted against time with annotated transition triggers",
+        caption: "Pick-and-place FSM timeline for the 4-DOF arm. Each state is bounded in time and each transition is triggered by a sensor or a completed move — a missed object becomes a defined re-entry into GRAB, not an undefined continuation.",
+      },
     ],
     verification: [
       {
@@ -216,6 +255,12 @@ export const roboticArm: Project = {
           "Servo jitter needed a dedicated revision (the “no jitters” sketch) and smoothed servo moves.",
           "The colour-sort build still uses blocking delays between moves, so sensors aren’t polled mid-motion. The handover build moved to a non-blocking millis() loop for exactly that reason — it has to see a hand arrive during a move.",
         ],
+      },
+      {
+        type: "image",
+        src: "/images/robotic-arm/robotic_arm_jitter_suppression_pipeline.png",
+        alt: "Anti-jitter signal processing pipeline for servo commands: raw potentiometer / IK target enters an exponential moving average, then a slew-rate limiter, then is written to the servo; waveforms show the input, EMA output, and slew-limited output over time",
+        caption: "Anti-jitter pipeline: EMA (exponential moving average) on the input + a slew-rate limiter before the servo write. Removed the twitch pattern that made the “no jitters” revision necessary.",
       },
     ],
     limitations: [
