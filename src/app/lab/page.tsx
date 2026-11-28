@@ -77,6 +77,34 @@ const CATALOG: LabModel[] = [
     href: `${BME_VIS}/Signals%20%26%20Systems/index.html`,
   },
   {
+    course: "Intro to Mechatronic Design",
+    title: "Course workbench — ATmega328P, FSMs, IK, mechatronics labs",
+    description:
+      "Five-tab workbench over the full course: pin-matrix and timer conflict explorer, the ball-sort FSM + 3D RGB classifier (13-step scrubber), 4-DOF arm IK + anti-jitter simulator, mechatronics labs (74HC595, PWM, HC-SR04, steppers, KYLEauto), and a 14-figure lightbox gallery.",
+    href: "https://jonnyterrero.github.io/Intro-to-Mech-Design/",
+  },
+  {
+    course: "Intro to Mechatronic Design",
+    title: "Ball-sort FSM + RGB classifier",
+    description:
+      "Standalone 13-step cycle scrubber (S0–S12), turret-station geometry, multi-axis servo trajectories, and a live 3D Euclidean nearest-neighbor RGB photoresistor classifier (d² = ΔG² + ΔR² + ΔB²).",
+    href: "https://jonnyterrero.github.io/Intro-to-Mech-Design/ball-sort-fsm.html",
+  },
+  {
+    course: "Intro to Mechatronic Design",
+    title: "4-DOF arm IK + anti-jitter simulator",
+    description:
+      "Real-time 2-link law-of-cosines + base rotation solver (L₁ = 100 mm, L_eff = 80 mm, z₀ = 50 mm), reachable workspace annulus (D ∈ [22, 171] mm), and live EMA + slew-rate anti-jitter simulator.",
+    href: "https://jonnyterrero.github.io/Intro-to-Mech-Design/robotic-arm-ik.html",
+  },
+  {
+    course: "Intro to Mechatronic Design",
+    title: "Mechatronics labs — TDM, PWM, HC-SR04, steppers",
+    description:
+      "4-digit time-division multiplexing (0000–0628 mm), ADC = 819 (4.00 V) voltage comparator, HC-SR04 time-of-flight zones, and 28BYJ-48 half-step / wave-drive + KYLEauto trajectories.",
+    href: "https://jonnyterrero.github.io/Intro-to-Mech-Design/mechatronics-labs.html",
+  },
+  {
     course: "Human Physiology",
     title: "Visualized physiology examples",
     description:

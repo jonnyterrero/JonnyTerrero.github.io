@@ -51,7 +51,7 @@ export const COURSEWORK: Course[] = [
   {
     name: "Intro to Mechatronic Design",
     area: "Embedded systems",
-    work: "Arduino firmware: FSM control, sensing, and inverse kinematics for a robotic arm",
+    work: "85+ ATmega328P sketches across 6 subsystems — pin matrix and timer explorer, 13-state ball-sort FSM + 3D RGB classifier, 4-DOF arm IK with anti-jitter filter, mechatronics labs (74HC595, PWM, HC-SR04, steppers). Interactive course workbench + 14 figures + 3 standalone simulators.",
     evidence: { label: "Robotic Pick-and-Place Arm", href: "/projects/robotic-pick-place-arm/" },
   },
   {
