@@ -24,6 +24,8 @@ export const roboticArm: Project = {
   summary:
     "Two behaviours from one arm. In colour sorting, it reads a ball’s colour and decides at runtime where it goes, so a misclassification produces a confident wrong placement rather than a visible failure. In handover, a person presents an object, the arm takes it, and a proximity override stops all motion if anything comes too close.",
   accentColor: "blue",
+  imageSrc: "/images/robotic-arm/robotic-arm-mechanism-angle.jpg",
+  imageAlt: "Close-up of the 4-servo pick-and-place arm: aluminum-channel structure, gripper with internal gears, base rotation servo, and the wiring harness from the Arduino",
   capabilityDetails: {
     "biomedical-embedded": "Servo control, photoresistor colour sensing, and ultrasonic ranging on an Arduino Uno.",
     "core-engineering": "FSM sequencing with explicit error states, a proximity safety override, and closed-form 2-link IK.",
@@ -164,6 +166,18 @@ export const roboticArm: Project = {
           "Iteration history in the repo: joystick and potentiometer teleoperation → taught-pose pick-and-place (v3) → IK (v4) → integrated colour sort.",
         ],
       },
+      {
+        type: "image",
+        src: "/images/robotic-arm/robotic-arm-mechanism-side.jpg",
+        alt: "Side-on view of the 4-servo arm on its plastic-bin base: the shoulder, forearm, and wrist servos; the gripper with internal gears; the aluminum-channel links; and the wiring harness",
+        caption: "Mechanism — 4 hobby servos on aluminum channel, geared gripper, plastic-bin base. Open-loop joints: the controller commands angles and the servos don't report back.",
+      },
+      {
+        type: "image",
+        src: "/images/robotic-arm/robotic-arm-color-sensor-breadboard.jpg",
+        alt: "Breadboards close-up: the colour-sensor circuit (photoresistor under a tri-colour LED with resistors), a 74HC595 shift register wired to three indicator LEDs, and the ribbon-cable harness running to the arm",
+        caption: "Sensor and indicator circuitry on two breadboards — photoresistor under the tri-colour LED does classification by minimum distance to session references; the 74HC595 drives the colour-letter display.",
+      },
     ],
     verification: [
       {
@@ -171,8 +185,27 @@ export const roboticArm: Project = {
         text: "Both behaviours worked in the course demo: balls were sorted to the correct locations, and handed-over objects were taken and placed.",
       },
       {
+        type: "video",
+        src: "/videos/robotic-arm/robotic-arm-demo.mp4",
+        poster: "/videos/robotic-arm/robotic-arm-demo-poster.jpg",
+        alt: "Short demo clip of the arm picking up a coloured golf ball and placing it in its matching well on the 4-well sensor plate.",
+        caption: "Demo clip, 7.9 s: the arm executes a full scan → classify → pick → place cycle on a coloured golf ball into the corresponding well on the sorting plate.",
+      },
+      {
+        type: "image",
+        src: "/images/robotic-arm/robotic-arm-bench-test-colored-balls.jpg",
+        alt: "Bench setup used for sort testing: the arm at centre-rear, four coloured golf balls (yellow, red, blue, green) arranged on paper in front of it, the 4-well colour sensor plate at bottom left, and the Arduino sensor-shield breadboard at bottom right",
+        caption: "Bench-test setup used for repeated sort trials — four coloured golf balls, the 4-well sensor plate, Arduino sensor shield, and a bench power supply for the servo rail.",
+      },
+      {
+        type: "image",
+        src: "/images/robotic-arm/robotic-arm-lab-demo.jpg",
+        alt: "Lab shot of a full demo run in progress: the arm mid-motion with its gripper over the paper ramp of coloured golf balls, the sensor plate wired up to the right, instrumentation (bench supply, scope, monitors) across the back of the bench, and the colour-sensor breadboard in the foreground",
+        caption: "Full-system view during a demo run — instrumentation, sensing plate, and the arm running the sort FSM live.",
+      },
+      {
         type: "pending",
-        text: "Quantitative results aren’t measured yet. Planned, in order: a colour confusion matrix (20 trials per colour) under build lighting and again under altered lighting; 50-cycle end-to-end sort success with a failure breakdown by mode; IK positional error at 10 workspace targets; repeatability over 20 returns to one pose; 20 handover attempts at varied hand positions; and a STOP_HAND trigger test at the 8 cm threshold.",
+        text: "Quantitative results aren't measured yet. Planned, in order: a colour confusion matrix (20 trials per colour) under build lighting and again under altered lighting; 50-cycle end-to-end sort success with a failure breakdown by mode; IK positional error at 10 workspace targets; repeatability over 20 returns to one pose; 20 handover attempts at varied hand positions; and a STOP_HAND trigger test at the 8 cm threshold.",
       },
     ],
     failures: [

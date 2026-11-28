@@ -110,6 +110,18 @@ export type Block =
       caption?: string;
       /** Tailwind max-width class; defaults to a mid-size figure. */
       maxWidthClass?: string;
+    }
+  /** HTML5 video embedded inline with controls. */
+  | {
+      type: "video";
+      src: string;
+      /** Accessible description of what the video shows. */
+      alt: string;
+      caption?: string;
+      /** Optional poster-frame image shown before play. */
+      poster?: string;
+      /** Tailwind max-width class; defaults to a mid-size figure. */
+      maxWidthClass?: string;
     };
 
 export type CaseStudy = Partial<Record<SectionKey, Block[]>>;
