@@ -2,11 +2,12 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 
 import { CapabilitiesSection } from "@/components/capabilities-section";
-import { CourseworkSection } from "@/components/coursework-section";
 import { DivisionGrid } from "@/components/division-index";
 import { ProjectCard } from "@/components/project-card";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
+import { kneeBrace } from "@/content/projects/knee-brace";
+import { roboticArm } from "@/content/projects/robotic-arm";
 import { BRAND } from "@/lib/brand";
 import { getFlagship, getProjectsByDivision, hasValidRepoUrl } from "@/lib/projects";
 import { GITHUB_URL, LINKEDIN_URL, MAILTO_URL, RESUME_PATH } from "@/lib/site";
@@ -37,6 +38,19 @@ const flagshipPoints = [
   {
     title: "ML that is allowed to say “not enough data”",
     body: "A calibrated model that abstains on thin evidence, behind a gate that blocks diagnostic phrasing. So far it is validated on synthetic data only, and the model card says so.",
+  },
+];
+
+const selectedEngineeringWork = [
+  {
+    project: roboticArm,
+    contribution: "I wrote all the Arduino firmware on a two-person team.",
+    evidence: "The course demo sorted balls by color; repeatability is still unmeasured.",
+  },
+  {
+    project: kneeBrace,
+    contribution: "I rebuilt the brace as a parametric Fusion 360 assembly.",
+    evidence: "The original connector’s simulated safety factor was 1.68 at 3 lbf, below the 2–4 target.",
   },
 ];
 
@@ -109,6 +123,25 @@ export default function HomePage() {
             <Link href={RESUME_PATH}>Resume</Link>
           </Button>
         </div>
+        <section aria-labelledby="selected-engineering-work" className="space-y-3 pt-2">
+          <h2 id="selected-engineering-work" className="eyebrow">Selected engineering work</h2>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {selectedEngineeringWork.map(({ project, contribution, evidence }) => (
+              <li key={project.slug} className="surface min-w-0 space-y-2 p-4">
+                <h3 className="font-medium">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="text-primary underline-offset-4 hover:underline focus-visible:underline"
+                  >
+                    {project.name} <ArrowRight className="inline size-4" aria-hidden />
+                  </Link>
+                </h3>
+                <p className="text-sm leading-relaxed text-foreground/85">{contribution}</p>
+                <p className="text-sm leading-relaxed text-muted-foreground">{evidence}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       </section>
 
       {/* 2 — HeartWire, the startup, led by its flagship */}
@@ -123,8 +156,8 @@ export default function HomePage() {
         <p className="text-sm leading-relaxed text-muted-foreground">{BRAND.startupLine}</p>
       </div>
       <section aria-labelledby="flagship" className="surface overflow-hidden">
-        <div className="grid lg:grid-cols-12">
-          <div className="space-y-6 p-6 sm:p-8 lg:col-span-7">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          <div className="min-w-0 space-y-6 p-6 sm:p-8 lg:col-span-7">
             <div className="space-y-3">
               <p className="eyebrow">{BRAND.startup} · flagship product</p>
               <h2 id="flagship" className="flex items-center gap-3 text-3xl font-semibold tracking-tight">
@@ -162,7 +195,7 @@ export default function HomePage() {
               ) : null}
             </div>
           </div>
-          <figure className="flex flex-col justify-center gap-3 border-t border-border bg-[#0e1114] p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
+          <figure className="flex min-w-0 flex-col justify-center gap-3 border-t border-border bg-[#0e1114] p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
             <p className="eyebrow">System architecture</p>
             <pre className="overflow-x-auto font-mono text-[11px] leading-[1.5] text-foreground/80" role="img" aria-label="MindMap architecture: Next.js client, server actions with journal encryption, Supabase with RLS, and an offline Python ML layer">
               {FLAGSHIP_DIAGRAM}
@@ -238,8 +271,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <CourseworkSection />
 
       <CapabilitiesSection />
 
