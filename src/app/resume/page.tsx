@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { bmeVisualizations } from "@/content/projects/bme-visualizations";
 import {
   CONTACT_EMAIL,
   GITHUB_URL,
@@ -97,7 +98,10 @@ const projects = [
     stack: "HTML, JavaScript, Chart.js, Python, GitHub Pages",
     period: "2025 – Present",
     bullets: [
-      "Built a public catalog of interactive computational models for five FGCU biomedical engineering courses, deployed at jonnyterrero.github.io/BME-Visualizations.",
+      {
+        text: "Built a public catalog of interactive computational models for five FGCU biomedical engineering courses.",
+        url: bmeVisualizations.liveUrl,
+      },
       "Models cover blood rheology and capillary rise, instrument signal-chain architecture, signal loading/CMRR/noise, sagittal-plane knee torque, and biomaterial response.",
       "Each dashboard is parameter-driven, so governing equations can be swept and reconstructed rather than presented as static lecture slides.",
     ],
@@ -249,7 +253,24 @@ export default function ResumePage() {
             </div>
             <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
               {p.bullets.map((b) => (
-                <li key={b}>{b}</li>
+                typeof b === "string" ? (
+                  <li key={b}>{b}</li>
+                ) : (
+                  <li key={b.text}>
+                    {b.text}
+                    {b.url && (
+                      <>
+                        {" "}
+                        <a
+                          href={b.url}
+                          className="text-primary underline underline-offset-2 [overflow-wrap:anywhere] print:text-foreground"
+                        >
+                          {b.url.replace(/^https:\/\//, "")}
+                        </a>
+                      </>
+                    )}
+                  </li>
+                )
               ))}
             </ul>
           </div>
